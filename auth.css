@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #e0f2fe, #fef9c3);
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🔲 Контейнер */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* 🧊 Блок */
+.auth-box {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px);
+  border-radius: 16px;
+  padding: 40px 35px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  width: 340px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* 📝 Тақырып */
+.auth-box h2 {
+  font-size: 24px;
+  color: #1e3a8a;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Input */
+.auth-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid rgba(203, 213, 225, 0.6);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.auth-box input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.3);
+}
+
+/* 🔘 Батырма */
+.auth-box button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-box button:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+  transform: translateY(-2px);
+}
+
+/* ⚠️ Хабарлама */
+#error, #regMsg {
+  margin-top: 8px;
+  font-size: 14px;
+  color: red;
+}
+
+/* 🔗 Сілтеме */
+.bottom-links {
+  margin-top: 16px;
+}
+
+.bottom-links a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.bottom-links a:hover {
+  text-decoration: underline;
+}
+
+/* 📱 Телефонға арналған */
+@media (max-width: 500px) {
+  .auth-box {
+    width: 90%;
+    padding: 30px 25px;
+  }
+}

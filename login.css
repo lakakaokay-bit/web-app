@@ -1,0 +1,100 @@
+ /* 🌌 Жалпы фон — орман фоны немесе градиент */
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #8ec5fc, #e0c3fc); /* Ашық-күлгін көк фон */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  backdrop-filter: blur(4px);
+}
+
+/* 🧊 Негізгі контейнер — "шыны эффекті" */
+.form-container {
+  background: rgba(255, 255, 255, 0.25); /* Мөлдір ақ */
+  backdrop-filter: blur(15px); /* Glass effect */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 18px;
+  padding: 40px 35px;
+  width: 340px;
+  text-align: center;
+  color: #1e293b;
+}
+
+/* 🔹 Тақырып */
+.form-container h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+/* ✉️ Input өрістері */
+.form-container input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.form-container input:focus {
+  outline: none;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+}
+
+/* 🔘 Батырма */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+}
+
+/* 🧾 Қате немесе сәтті хабарлама */
+#error, #regMsg {
+  margin-top: 8px;
+  font-size: 14px;
+  color: red;
+}
+
+/* 🔗 Төменгі сілтемелер */
+p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+a {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 📱 Адаптив — телефон үшін */
+@media (max-width: 500px) {
+  .form-container {
+    width: 90%;
+    padding: 30px 25px;
+  }
+}

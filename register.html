@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тіркелу</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <h2>Тіркелу</h2>
+      <input id="regEmail" type="email" placeholder="Email" />
+      <input id="regPassword" type="password" placeholder="Құпия сөз" />
+      <button id="registerBtn">Тіркелу</button>
+      <p id="regMsg"></p>
+      <div class="bottom-links">
+        <a href="login.html">Кіру бетіне өту</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Firebase кітапханалары -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <!-- ✅ Тіркелу логикасы -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyA5-I5H7fdJIQZU5t242_wGMyJjsVQkYJY",
+      authDomain: "baza-3738c.firebaseapp.com",
+      projectId: "baza-3738c",
+      storageBucket: "baza-3738c.firebasestorage.app",
+      messagingSenderId: "346979743225",
+      appId: "1:346979743225:web:09c1f676be9ed705a5f928",
+      measurementId: "G-6NZB3ZBTN4"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const regEmail = document.getElementById('regEmail');
+    const regPassword = document.getElementById('regPassword');
+    const regMsg = document.getElementById('regMsg');
+    const registerBtn = document.getElementById('registerBtn');
+
+    registerBtn.addEventListener('click', async () => {
+      regMsg.textContent = '';
+      const email = regEmail.value.trim();
+      const password = regPassword.value.trim();
+
+      if (!email || !password) {
+        regMsg.style.color = 'red';
+        regMsg.textContent = 'Email мен парольді енгізіңіз';
+        return;
+      }
+
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(email, password);
+        const user = cred.user;
+        await db.collection('users').doc(user.uid).set({
+          email: user.email,
+          createdAt: new Date()
+        });
+
+        regMsg.style.color = 'green';
+        regMsg.textContent = 'Тіркелу сәтті ✅';
+        setTimeout(() => location.href = 'login.html', 1000);
+      } catch (err) {
+        regMsg.style.color = 'red';
+        regMsg.textContent = 'Қате: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

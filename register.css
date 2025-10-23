@@ -1,0 +1,85 @@
+/* 🌐 Жалпы стиль — фон мен орналасу */
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #e0f2fe, #ffffff); /* Ашық көк фон */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Толық экран биіктігі */
+  margin: 0;
+}
+
+/* 🧱 Негізгі тіркелу контейнері */
+.register-container {
+  background: #fff;
+  padding: 40px 35px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08); /* Жұмсақ көлеңке */
+  width: 320px;
+  text-align: center;
+}
+
+/* 📝 Тақырып */
+.register-container h2 {
+  margin-bottom: 20px;
+  color: #2563eb; /* Көк түс */
+  font-size: 24px;
+}
+
+/* ✉️ Енгізу өрістері */
+.register-container input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #cbd5e1; /* Ашық сұр шекара */
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.25s;
+}
+
+/* 🔵 Фокус кезінде көк жиек */
+.register-container input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.3);
+}
+
+/* 🔘 Тіркелу батырмасы */
+#registerBtn {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Батырманы басқанда қою көк */
+#registerBtn:hover {
+  background: #1d4ed8;
+}
+
+/* ⚠️ Хабарлама (қате немесе сәтті) */
+#regMsg {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* 🔗 Кіру бетіне сілтеме */
+.register-container p {
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.register-container a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.register-container a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кіру</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <h2>Кіру</h2>
+      <input id="email" type="email" placeholder="Email" />
+      <input id="password" type="password" placeholder="Құпия сөз" />
+      <button id="loginBtn">Кіру</button>
+      <p id="error"></p>
+      <div class="bottom-links">
+        <a href="register.html">Тіркелу бетіне өту</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Firebase кітапханалары -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+  <!-- ✅ Кіру логикасы -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyA5-I5H7fdJIQZU5t242_wGMyJjsVQkYJY",
+      authDomain: "baza-3738c.firebaseapp.com",
+      projectId: "baza-3738c",
+      storageBucket: "baza-3738c.firebasestorage.app",
+      messagingSenderId: "346979743225",
+      appId: "1:346979743225:web:09c1f676be9ed705a5f928",
+      measurementId: "G-6NZB3ZBTN4"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    const emailEl = document.getElementById('email');
+    const passEl = document.getElementById('password');
+    const loginBtn = document.getElementById('loginBtn');
+    const errorP = document.getElementById('error');
+
+    loginBtn.addEventListener('click', async () => {
+      errorP.textContent = '';
+      const email = emailEl.value.trim();
+      const password = passEl.value.trim();
+
+      if (!email || !password) {
+        errorP.style.color = 'red';
+        errorP.textContent = 'Email және парольді енгізіңіз';
+        return;
+      }
+
+      try {
+        await auth.signInWithEmailAndPassword(email, password);
+        errorP.style.color = 'green';
+        errorP.textContent = 'Кіру сәтті ✅';
+        setTimeout(() => location.href = 'index.html', 1000);
+      } catch (err) {
+        errorP.style.color = 'red';
+        errorP.textContent = 'Қате: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
